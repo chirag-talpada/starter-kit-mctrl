@@ -20,9 +20,7 @@ export function initUrqlClient(token: string | null, initialState?: SSRData) {
     }
   });
   const exchange: Exchange[] = [
-    cacheExchange,
     ssrCache,
-    // eslint-disable-next-line @typescript-eslint/require-await
     authExchange(async (utils) => {
       return {
         addAuthToOperation: (operation) => {
@@ -34,8 +32,8 @@ export function initUrqlClient(token: string | null, initialState?: SSRData) {
         willAuthError: (_operation) => {
           return false; // todo: check if token is expired
         },
-        didAuthError: (_error, _operation) => {
-          return true;
+        didAuthError: (error, _operation) => {
+          return error.graphQLErrors.some((e) => e.extensions?.code === "invalid-jwt");
         },
         /* eslint:disable:no-empty-function */
         refreshAuth: async (): Promise<void> => {
@@ -44,6 +42,8 @@ export function initUrqlClient(token: string | null, initialState?: SSRData) {
         }
       };
     }),
+    cacheExchange,
+    // eslint-disable-next-line @typescript-eslint/require-await
     subscriptionExchange({
       forwardSubscription(request) {
         const input = { ...request, query: request.query || "" };
@@ -59,6 +59,7 @@ export function initUrqlClient(token: string | null, initialState?: SSRData) {
   ];
   urqlClient = createClient({
     url: env.NEXT_PUBLIC_HASURA_GRAPHQL_API,
+    preferGetMethod: false,
     exchanges: exchange
   });
   // } else {
@@ -74,6 +75,7 @@ export const initCronUrqlClient = () => {
   return createClient({
     url: env.NEXT_PUBLIC_HASURA_GRAPHQL_API,
     exchanges: [cacheExchange, fetchExchange],
+    preferGetMethod: false,
     fetchOptions: {
       headers: {
         "x-hasura-admin-secret": env.HASURA_GRAPHQL_ADMIN_SECRET

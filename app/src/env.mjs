@@ -7,10 +7,10 @@ import { z } from "zod";
 const server = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]),
   HASURA_GRAPHQL_ADMIN_SECRET: z.string(),
-  NEXT_PUBLIC_HASURA_GRAPHQL_API: z.string(),
-  NEXTAUTH_URL: z.string(),
-  NEXTAUTH_SECRET: z.string(),
-  DATABASE_URL: z.string()
+  DATABASE_URL: z.string(),
+  BETTER_AUTH_SECRET: z.string(),
+  BETTER_AUTH_URL: z.string(),
+  AUTH_DATABASE_URL: z.string()
 });
 
 /**
@@ -19,8 +19,7 @@ const server = z.object({
  */
 const client = z.object({
   NEXT_PUBLIC_HASURA_GRAPHQL_API: z.string(),
-  NEXT_PUBLIC_SERVER_URL: z.string(),
-  NEXT_PUBLIC_NEXTAUTH_URL: z.string()
+  NEXT_PUBLIC_BETTER_AUTH_URL: z.string()
 });
 
 /**
@@ -33,11 +32,11 @@ const processEnv = {
   NODE_ENV: process.env.NODE_ENV,
   NEXT_PUBLIC_HASURA_GRAPHQL_API: process.env.NEXT_PUBLIC_HASURA_GRAPHQL_API,
   HASURA_GRAPHQL_ADMIN_SECRET: process.env.HASURA_GRAPHQL_ADMIN_SECRET,
-  NEXTAUTH_URL: process.env.NEXTAUTH_URL,
-  NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
   DATABASE_URL: process.env.DATABASE_URL,
-  NEXT_PUBLIC_SERVER_URL: process.env.NEXT_PUBLIC_SERVER_URL,
-  NEXT_PUBLIC_NEXTAUTH_URL: process.env.NEXT_PUBLIC_NEXTAUTH_URL
+  NEXT_PUBLIC_BETTER_AUTH_URL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL,
+  BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
+  BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
+  AUTH_DATABASE_URL: process.env.AUTH_DATABASE_URL
 };
 
 // Don't touch the part below

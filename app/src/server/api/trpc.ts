@@ -92,25 +92,25 @@ export const publicProcedure = t.procedure;
  * @see https://trpc.io/docs/procedures
  */
 export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
-  //   if (!ctx.session || !ctx.session.user) {
-  //     throw new TRPCError({ code: "UNAUTHORIZED" });
-  //   }
+  // if (!ctx.session || !ctx.session.user) {
+  //   throw new TRPCError({ code: "UNAUTHORIZED" });
+  // }
 
-  //   try {
-  //     jsonwebtoken.verify(ctx.session.user.token, env.NEXTAUTH_SECRET);
-  //   } catch (err) {
-  //     if (err instanceof jsonwebtoken.TokenExpiredError) {
-  //       throw new TRPCError({
-  //         code: "UNAUTHORIZED",
-  //         message: "Token has expired."
-  //       });
-  //     } else {
-  //       throw new TRPCError({
-  //         code: "UNAUTHORIZED",
-  //         message: "Invalid token."
-  //       });
-  //     }
+  // try {
+  //   jsonwebtoken.verify(ctx.session.user.token, env.NEXTAUTH_SECRET);
+  // } catch (err) {
+  //   if (err instanceof jsonwebtoken.TokenExpiredError) {
+  //     throw new TRPCError({
+  //       code: "UNAUTHORIZED",
+  //       message: "Token has expired."
+  //     });
+  //   } else {
+  //     throw new TRPCError({
+  //       code: "UNAUTHORIZED",
+  //       message: "Invalid token."
+  //     });
   //   }
+  // }
 
   return next({
     ctx: {
